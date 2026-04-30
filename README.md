@@ -52,6 +52,7 @@ Use the SCATIM default endpoints:
 - `GET /schema`
 - `GET /summary`
 - `GET /compatibility/scatim`
+- `GET /cycles/{dataset}/{cycle_counter}/timeseries`
 - `POST /predict`
 - `POST /recommend`
 
@@ -94,6 +95,14 @@ Additional optional dynamic features are supported for each prefix:
 - `range`
 - `rise_slope`
 - `active_duration`
+
+For cycle playback, Unity can request the raw timestamped curves for one real recorded cycle:
+
+```http
+GET http://localhost:8000/cycles/1/25136/timeseries
+```
+
+Dataset1 and dataset3 return `injection_pressure` and `injection_flow`. Dataset2 also returns `cavity_pressure`.
 
 ## Architecture
 

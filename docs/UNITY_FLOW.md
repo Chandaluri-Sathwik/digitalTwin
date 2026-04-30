@@ -31,6 +31,12 @@ Prediction:
 POST http://localhost:8000/predict
 ```
 
+Raw cycle curves for animation:
+
+```http
+GET http://localhost:8000/cycles/1/25136/timeseries
+```
+
 Recommendation:
 
 ```http
@@ -75,6 +81,8 @@ Payload:
 - Prediction confidence and out-of-range setpoint warnings
 - Recommended settings
 - Before/after score
+- Timestamped injection pressure and injection flow curves for the selected cycle
+- Timestamped cavity pressure too, when using dataset2
 
 ## Important Explanation
 

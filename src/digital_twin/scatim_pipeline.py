@@ -104,6 +104,24 @@ class ScatimCompatibilityReport:
     notes: list[str]
 
 
+def get_scatim_cycle_timeseries(dataset: int, cycle_counter: int) -> dict:
+    if dataset not in (1, 2, 3):
+        raise ValueError(f"Unsupported SCATIM dataset: {dataset}")
+    if dataset == 2:
+        signals = _read_dataset2_cycle_timeseries(cycle_counter)
+    else:
+        signals = _read_csv_cycle_timeseries(f"dataset{dataset}", cycle_counter)
+
+    if not signals:
+        raise KeyError(f"Cycle {cycle_counter} was not found in dataset{dataset}")
+
+    return {
+        "dataset": dataset,
+        "cycle_counter": cycle_counter,
+        "signals": signals,
+    }
+
+
 def _read_scatim_dataset(dataset_name: str) -> pd.DataFrame:
     if dataset_name == "dataset2":
         return _read_scatim_dataset2()
@@ -273,11 +291,61 @@ def _read_dataset2_dynamic_features(h5_file: h5py.File) -> pd.DataFrame:
     return dynamic_features
 
 
+def _read_dataset2_cycle_timeseries(cycle_counter: int) -> dict[str, list[dict[str, float]]]:
+    path = SCATIM_DATA_DIR / "dataset2" / SCATIM_DATASET2_FILE
+    signals = {}
+    with h5py.File(path, "r") as h5_file:
+        for group_name, prefix in SCATIM_DYNAMIC_SIGNAL_GROUPS.items():
+            group = h5_file[group_name]
+            columns = _decode_h5_strings(group["axis0"][:])
+            cycle_columns = columns[1:]
+            cycle_column = next(
+                (
+                    column
+                    for column in cycle_columns
+                    if int(column.rsplit("_", 1)[-1]) == cycle_counter
+                ),
+                None,
+            )
+            if cycle_column is None:
+                continue
+
+            column_index = columns.index(cycle_column)
+            time = group["block0_values"][:, 0].astype(float)
+            signal = group["block0_values"][:, column_index].astype(float)
+            signals[prefix] = _format_timeseries_signal(time, signal)
+    return signals
+
+
 def _decode_h5_strings(values) -> list[str]:
     return [
         value.decode("utf-8") if isinstance(value, bytes) else str(value)
         for value in values
     ]
+
+
+def _read_csv_cycle_timeseries(dataset_name: str, cycle_counter: int) -> dict[str, list[dict[str, float]]]:
+    dataset_index = dataset_name[-1]
+    signals = {}
+    for prefix, suffix in SCATIM_CSV_DYNAMIC_FILES.items():
+        path = SCATIM_DATA_DIR / dataset_name / f"ds{dataset_index}_{suffix}"
+        cycle_column = str(cycle_counter)
+        columns = pd.read_csv(path, nrows=0).columns
+        if cycle_column not in columns:
+            continue
+
+        raw = pd.read_csv(
+            path,
+            sep=",",
+            decimal=",",
+            quotechar='"',
+            engine="python",
+            usecols=["time", cycle_column],
+        )
+        time = raw["time"].astype(float).to_numpy()
+        signal = raw[cycle_column].astype(float).to_numpy()
+        signals[prefix] = _format_timeseries_signal(time, signal)
+    return signals
 
 
 def _read_csv_dynamic_features(dataset_name: str) -> pd.DataFrame:
@@ -295,6 +363,14 @@ def _read_csv_dynamic_features(dataset_name: str) -> pd.DataFrame:
     for frame in frames[1:]:
         dynamic_features = dynamic_features.merge(frame, on="cycle_counter", how="outer")
     return dynamic_features
+
+
+def _format_timeseries_signal(time: np.ndarray, values: np.ndarray) -> list[dict[str, float]]:
+    valid = ~(np.isnan(time) | np.isnan(values))
+    return [
+        {"time": float(t), "value": float(value)}
+        for t, value in zip(time[valid], values[valid])
+    ]
 
 
 def _summarize_timeseries_matrix(time: np.ndarray, values: np.ndarray, cycles: list[int], prefix: str) -> pd.DataFrame:

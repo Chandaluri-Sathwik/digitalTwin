@@ -2,11 +2,12 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from .scatim_modeling import predict_scatim_settings, recommend_scatim_settings
 from .scatim_pipeline import (
+    get_scatim_cycle_timeseries,
     get_setpoint_ranges as get_scatim_setpoint_ranges,
     summarize_scatim,
     validate_scatim_compatibility,
@@ -53,6 +54,21 @@ def scatim_compatibility() -> dict[str, Any]:
 @app.get("/summary")
 def active_summary() -> dict[str, Any]:
     return scatim_summary()
+
+
+@app.get("/cycles/scatim/{dataset}/{cycle_counter}/timeseries")
+def scatim_cycle_timeseries(dataset: int, cycle_counter: int) -> dict[str, Any]:
+    try:
+        return get_scatim_cycle_timeseries(dataset, cycle_counter)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.get("/cycles/{dataset}/{cycle_counter}/timeseries")
+def active_cycle_timeseries(dataset: int, cycle_counter: int) -> dict[str, Any]:
+    return scatim_cycle_timeseries(dataset, cycle_counter)
 
 
 @app.post("/predict/scatim")
