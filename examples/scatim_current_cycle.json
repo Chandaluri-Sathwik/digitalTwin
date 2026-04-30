@@ -1,0 +1,20 @@
+{
+  "dataset": 3,
+  "cycle_time": 57.0,
+  "staudruck_ist": 3.0,
+  "umschaltvolumen": 37.9,
+  "maximaler_spritzdruck": 900.0,
+  "umschaltspritzdruck": 680.0,
+  "einspritzzeit": 1.5,
+  "massepolster": 14.0,
+  "dosierzeit": 6.0,
+  "zylinderheizzone_1": 239.7,
+  "zylinderheizzone_2": 249.7,
+  "zylinderheizzone_3": 249.9,
+  "zylinderheizzone_4": 259.9,
+  "zylinderheizzone_5": 260.0,
+  "zylinderheizzone_6": 265.0,
+  "zylinderheizzone_7": 264.9,
+  "zylinderheizzone_8": 269.9,
+  "werkzeugheizkreis_1": 273.8
+}

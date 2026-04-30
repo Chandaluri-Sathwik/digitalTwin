@@ -1,0 +1,378 @@
+{
+  "rows": 3328,
+  "feature_columns": [
+    "dataset",
+    "cycle_time",
+    "experiment",
+    "mean_moisture",
+    "oeil_temperatur_ist",
+    "staudruck_ist",
+    "umschaltvolumen",
+    "maximaler_spritzdruck",
+    "umschaltspritzdruck",
+    "einspritzzeit",
+    "massepolster",
+    "dosierzeit",
+    "zylinderheizzone_1",
+    "zylinderheizzone_2",
+    "zylinderheizzone_3",
+    "zylinderheizzone_4",
+    "zylinderheizzone_5",
+    "zylinderheizzone_6",
+    "zylinderheizzone_7",
+    "zylinderheizzone_8",
+    "werkzeugheizkreis_1",
+    "injection_pressure_max",
+    "injection_pressure_mean",
+    "injection_pressure_std",
+    "injection_pressure_area",
+    "injection_pressure_final",
+    "injection_pressure_peak_time",
+    "injection_pressure_range",
+    "injection_pressure_rise_slope",
+    "injection_pressure_active_duration",
+    "injection_flow_max",
+    "injection_flow_mean",
+    "injection_flow_std",
+    "injection_flow_area",
+    "injection_flow_final",
+    "injection_flow_peak_time",
+    "injection_flow_range",
+    "injection_flow_rise_slope",
+    "injection_flow_active_duration",
+    "cavity_pressure_max",
+    "cavity_pressure_mean",
+    "cavity_pressure_std",
+    "cavity_pressure_area",
+    "cavity_pressure_final",
+    "cavity_pressure_peak_time",
+    "cavity_pressure_range",
+    "cavity_pressure_rise_slope",
+    "cavity_pressure_active_duration"
+  ],
+  "feature_defaults": {
+    "dataset": 2.0,
+    "cycle_time": 57.826000214,
+    "experiment": 20.0,
+    "mean_moisture": 0.1,
+    "oeil_temperatur_ist": 19.600000381,
+    "staudruck_ist": 1.941909194,
+    "umschaltvolumen": 37.987361908,
+    "maximaler_spritzdruck": 949.00262451,
+    "umschaltspritzdruck": 705.2085571299999,
+    "einspritzzeit": 1.4299999475,
+    "massepolster": 6.8548622131,
+    "dosierzeit": 5.7699999809,
+    "zylinderheizzone_1": 239.69999695,
+    "zylinderheizzone_2": 249.69999695,
+    "zylinderheizzone_3": 250.0,
+    "zylinderheizzone_4": 259.8999939,
+    "zylinderheizzone_5": 260.0,
+    "zylinderheizzone_6": 265.0,
+    "zylinderheizzone_7": 265.0,
+    "zylinderheizzone_8": 270.0,
+    "werkzeugheizkreis_1": 273.5,
+    "injection_pressure_max": 948.91815186,
+    "injection_pressure_mean": 488.2681421045834,
+    "injection_pressure_std": 268.777853819282,
+    "injection_pressure_area": 5996.157914637892,
+    "injection_pressure_final": 24.991527557,
+    "injection_pressure_peak_time": 0.492,
+    "injection_pressure_range": 949.67804956155,
+    "injection_pressure_rise_slope": 1962.2953646119659,
+    "injection_pressure_active_duration": 9.632583984375,
+    "injection_flow_max": 109.57624053955078,
+    "injection_flow_mean": 6.1357810236549994,
+    "injection_flow_std": 25.7737146883293,
+    "injection_flow_area": 75.46573671500278,
+    "injection_flow_final": -16.1470089,
+    "injection_flow_peak_time": 0.39,
+    "injection_flow_range": 126.33256912,
+    "injection_flow_rise_slope": 261.6212027413505,
+    "injection_flow_active_duration": 9.734484375,
+    "cavity_pressure_max": 568.3585815429688,
+    "cavity_pressure_mean": 393.695417868963,
+    "cavity_pressure_std": 174.8721939688171,
+    "cavity_pressure_area": 4833.664423910909,
+    "cavity_pressure_final": 408.6883239746094,
+    "cavity_pressure_peak_time": 5.824,
+    "cavity_pressure_range": 569.267635166645,
+    "cavity_pressure_rise_slope": 101.40423249047193,
+    "cavity_pressure_active_duration": 11.376878906249999
+  },
+  "train_rows": 2496,
+  "test_rows": 832,
+  "quality_model": "ExtraTreesRegressor",
+  "model_selection_metric": "lowest mean normalized MAE across targets",
+  "model_comparison": {
+    "ExtraTreesRegressor": {
+      "selection_score": 0.0020432918667694583,
+      "mae": {
+        "weight": 0.034193341346154586,
+        "distance": 20.674399038461615
+      },
+      "r2": {
+        "weight": 0.9999935765352324,
+        "distance": 0.9999833454322568
+      }
+    },
+    "RandomForestRegressor": {
+      "selection_score": 0.002466370119113644,
+      "mae": {
+        "weight": 0.04907607118532717,
+        "distance": 22.763647836538368
+      },
+      "r2": {
+        "weight": 0.9999542681173366,
+        "distance": 0.9999511917191471
+      }
+    },
+    "GradientBoostingRegressor": {
+      "selection_score": 0.002926591446551468,
+      "mae": {
+        "weight": 0.050270668590948704,
+        "distance": 29.247836395627683
+      },
+      "r2": {
+        "weight": 0.9999195931602383,
+        "distance": 0.9991586655679449
+      }
+    }
+  },
+  "anomaly_model": "IsolationForest",
+  "targets": [
+    "weight",
+    "distance"
+  ],
+  "named_defects": [
+    "sink_mark",
+    "burn_mark",
+    "short_shot",
+    "flash"
+  ],
+  "named_defect_model": "rule_based_process_quality_risk",
+  "mae": {
+    "weight": 0.034193341346154586,
+    "distance": 20.674399038461615
+  },
+  "r2": {
+    "weight": 0.9999935765352324,
+    "distance": 0.9999833454322568
+  },
+  "per_dataset": {
+    "1": {
+      "weight": {
+        "mae": 0.01606647945205443,
+        "r2": 0.6966108222120682,
+        "rows": 292
+      },
+      "distance": {
+        "mae": 14.555383561643707,
+        "r2": 0.675358548979873,
+        "rows": 292
+      }
+    },
+    "2": {
+      "weight": {
+        "mae": 0.027726376811603427,
+        "r2": 0.9977297598573412,
+        "rows": 207
+      },
+      "distance": {
+        "mae": 26.11600000000001,
+        "r2": 0.8436348102286167,
+        "rows": 207
+      }
+    },
+    "3": {
+      "weight": {
+        "mae": 0.054108372372368804,
+        "r2": 0.9527889555719649,
+        "rows": 333
+      },
+      "distance": {
+        "mae": 22.657405405405704,
+        "r2": 0.9076272653915757,
+        "rows": 333
+      }
+    }
+  },
+  "per_part_family": {
+    "housing": {
+      "weight": {
+        "mae": 0.01606647945205443,
+        "r2": 0.6966108222120682,
+        "rows": 292
+      },
+      "distance": {
+        "mae": 14.555383561643707,
+        "r2": 0.675358548979873,
+        "rows": 292
+      }
+    },
+    "stacking_box": {
+      "weight": {
+        "mae": 0.043995274074075406,
+        "r2": 0.9933988478683521,
+        "rows": 540
+      },
+      "distance": {
+        "mae": 23.98320000000019,
+        "r2": 0.9140151793242459,
+        "rows": 540
+      }
+    }
+  },
+  "leave_one_dataset_out": {
+    "1": {
+      "weight": {
+        "mae": 54.68167971293918,
+        "r2": -1297388.012318553,
+        "rows": 1167
+      },
+      "distance": {
+        "mae": 15598.326699514424,
+        "r2": -301804.59109327424,
+        "rows": 1167
+      }
+    },
+    "2": {
+      "weight": {
+        "mae": 12.15463188580616,
+        "r2": -208.36172730557774,
+        "rows": 829
+      },
+      "distance": {
+        "mae": 3127.3455468435864,
+        "r2": -1439.3246978644363,
+        "rows": 829
+      }
+    },
+    "3": {
+      "weight": {
+        "mae": 11.53327164351853,
+        "r2": -702.7457657306296,
+        "rows": 1332
+      },
+      "distance": {
+        "mae": 3468.1530593093094,
+        "r2": -1068.232603911336,
+        "rows": 1332
+      }
+    }
+  },
+  "setpoint_ranges": {
+    "umschaltvolumen": {
+      "min": 9.9728717804,
+      "max": 37.999259949
+    },
+    "maximaler_spritzdruck": {
+      "min": 445.28823853,
+      "max": 1167.84729
+    },
+    "umschaltspritzdruck": {
+      "min": 371.07351685,
+      "max": 906.87158203
+    },
+    "einspritzzeit": {
+      "min": 0.0,
+      "max": 1.7760000229
+    },
+    "massepolster": {
+      "min": 0.1309088171,
+      "max": 17.625087738
+    },
+    "dosierzeit": {
+      "min": 0.0,
+      "max": 15.486000061
+    },
+    "zylinderheizzone_1": {
+      "min": 215.19999695,
+      "max": 254.1000061
+    },
+    "zylinderheizzone_2": {
+      "min": 224.69999695,
+      "max": 263.8999939
+    },
+    "zylinderheizzone_3": {
+      "min": 224.8999939,
+      "max": 263.8999939
+    },
+    "zylinderheizzone_4": {
+      "min": 233.80000305,
+      "max": 273.6000061
+    },
+    "zylinderheizzone_5": {
+      "min": 233.80000305,
+      "max": 273.70001221
+    },
+    "zylinderheizzone_6": {
+      "min": 238.69999695,
+      "max": 278.8999939
+    },
+    "zylinderheizzone_7": {
+      "min": 238.69999695,
+      "max": 278.1000061
+    },
+    "zylinderheizzone_8": {
+      "min": 242.8999939,
+      "max": 284.1000061
+    },
+    "werkzeugheizkreis_1": {
+      "min": 246.5,
+      "max": 294.29998779
+    }
+  },
+  "quality_targets": {
+    "1": {
+      "weight": {
+        "target": 58.92057497857755,
+        "tolerance": 1.178411499571551,
+        "weight": 0.5
+      },
+      "distance": {
+        "target": 85963.98886032563,
+        "tolerance": 1719.2797772065126,
+        "weight": 0.5
+      }
+    },
+    "2": {
+      "weight": {
+        "target": 115.16011338962605,
+        "tolerance": 2.303202267792521,
+        "weight": 0.5
+      },
+      "distance": {
+        "target": 101559.14113389626,
+        "tolerance": 2031.1828226779253,
+        "weight": 0.5
+      }
+    },
+    "3": {
+      "weight": {
+        "target": 113.54234459459458,
+        "tolerance": 2.2708468918918916,
+        "weight": 0.5
+      },
+      "distance": {
+        "target": 101444.40015015015,
+        "tolerance": 2028.888003003003,
+        "weight": 0.5
+      }
+    }
+  },
+  "target_error_baselines": {
+    "weight": {
+      "mae": 0.034193341346154586,
+      "std": 0.0668386166645494
+    },
+    "distance": {
+      "mae": 20.674399038461615,
+      "std": 30.257178326609335
+    }
+  },
+  "anomaly_score_range": {
+    "min": -0.026253328178588275,
+    "max": 0.21088904404854697
+  }
+}

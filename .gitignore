@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+Injection-Molding-Dataset/jmmp-08-00102-v2.txt
+_archived_non_scatim/
